@@ -78,6 +78,17 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): hair, tearable cloth, bond-graph destruction
+
+`src/hair_destruction.rs` — guide-strand hair (verlet chains, distance+bend
+constraints, scalp roots, head-sphere collision, wind; max segment stretch
+3.05% after settling, tip lag under head motion, deterministic hash),
+tearable cloth (constraints break past a strain threshold: gravity alone
+tears 0/180, a hard yank rips 3+ and propagates), and bond-graph destruction
+(impact energy propagates with attenuation, bonds break past strength:
+moderate impact 15/38 bonds -> 6 fragments, massive impact -> 24 fragments,
+mass conserved, debris velocity/kinetic energy per fragment). 11 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
