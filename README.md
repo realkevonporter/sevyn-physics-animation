@@ -11,7 +11,7 @@ Own deterministic physics/animation/facial/cloth solvers replacing Havok/Morphem
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** Havok ($50k/product), Morpheme/Granny, FaceFX (~$35k/yr reported), NvCloth, Chaos/Blast
-**Status:** Building — deterministic solver core exists in Sevyn Engine v0.9
+**Status:** Building — XPBD cloth, ragdoll, facial, fracture solvers implemented; rigid-body core lives in Sevyn Engine
 
 ## Better, measurably
 
@@ -26,6 +26,25 @@ $0 vs five figures per title, cross-platform determinism neither Havok nor PhysX
 - **Facial:** own phoneme/viseme model driving morph targets, published lip-sync error metric.
 - **Cloth/hair:** own XPBD cloth; TressFX-class (MIT) hair technique.
 - **Destruction:** own Voronoi fracture + connectivity.
+
+## Implemented increment (2026-12-26)
+
+Four deterministic, hash-verifiable solvers in `src/lib.rs`:
+
+- **XPBD cloth** — compliance-based distance constraints (stiffness is a
+  physical parameter), structural + shear, pinning, wind. Tests: bounded
+  stretch when inextensible, measurably more sag when compliant.
+- **Verlet ragdoll** — humanoid skeleton, joint angle limits, ground +
+  friction, impulse entry for ragdoll blending.
+- **Facial** — phoneme->viseme morph weights with coarticulation and
+  lip-closure dominance; `error_vs` is the published lip-sync metric.
+- **Voronoi fracture** — seeded cells + bonds; impact breaks bonds,
+  connected components are debris.
+
+Same input -> identical state hash (tested). Honest limits: no
+rigid-body stack solver here (Sevyn Engine core; Jolt parity is XL and
+not promised), no cloth self-collision, phoneme-table facial (no ML
+lip-sync), no authoring UX — the trailing axes.
 
 ## Proof criteria
 
