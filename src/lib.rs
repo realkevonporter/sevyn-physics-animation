@@ -25,6 +25,8 @@
 //! authoring UX, facial model is phoneme-table driven (no ML lip-sync).
 //! Authoring UX and lip-sync quality are the trailing axes.
 
+pub mod hair_destruction;
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Vec3 {
     pub x: f32,
